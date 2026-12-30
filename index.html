@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="hi-Latn"><head><meta charset="utf-8"><title>Squad Dangal</title>
+<meta name="robots" content="noindex,nofollow">
+<meta property="og:title" content="Squad Dangal"><meta property="og:description" content="Aaja maidan mein! 2 player online kushti, bina login.">
+<meta name="claude:search" content="Squad Dangal is a 3D cartoon wrestling and fighting game with 14 cut-out-head fighters in a neon arena. Play against the computer, in a four-fight cup, with two players on one phone, or online with a room code. Punch, kick, grab, throw, special moves and 1-2-3 pins. Resembles a party wrestling or arcade fighting game.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Lilita+One&display=swap">
+<style>
+:root{--ink:#1b0a2b;--sun:#ffc61f;--red:#e5213f;--sea:#14b3a8;--paper:#fff4dc}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none;background:var(--ink);color:var(--paper);font:600 16px/1.35 "Baloo 2",system-ui,sans-serif}
+h1,h2,.big,button{font-family:"Lilita One",Impact,sans-serif;font-weight:400}
+[hidden]{display:none!important}
+#app{position:fixed;inset:0;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);display:flex;flex-direction:column}
+#stage{position:relative;flex:1;min-height:0;overflow:hidden}#cv{position:absolute;inset:0;width:100%;height:100%;display:block}
+button{border:0;border-radius:14px;color:var(--ink);background:var(--sun);font-size:20px;padding:12px 18px;min-height:48px;box-shadow:0 5px 0 #a8700a;cursor:pointer;touch-action:manipulation}
+button:active{transform:translateY(4px);box-shadow:0 1px 0 #a8700a}button:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:2px}
+button.r{background:var(--red);color:#fff;box-shadow:0 5px 0 #7d0f22}button.s{background:var(--sea);color:#052a2a;box-shadow:0 5px 0 #076159}button.w{background:#ffffff26;color:#fff;box-shadow:none}
+button:disabled{opacity:.5}
+.panel{position:absolute;left:0;right:0;bottom:0;padding:44px 16px 18px;background:linear-gradient(#1b0a2b00,#1b0a2be6 26%,#1b0a2b);display:flex;flex-direction:column;align-items:center;gap:12px}
+.panel>*{width:100%;max-width:560px}
+</style></head><body><div id="app"><div id="stage"><canvas id="cv"></canvas>
+<div id="load" class="panel" style="top:0;justify-content:center;background:var(--ink);text-align:center"><h1 style="font-size:52px;margin:0;color:var(--sun)">Squad Dangal</h1><p style="margin:0">Pehelwan taiyaar ho rahe hain…</p></div>
+<style>
+#menu h1{position:absolute;top:58px;left:0;right:0;max-width:none;margin:0;text-align:center;font-size:clamp(50px,16vw,92px);line-height:.88;color:var(--sun);-webkit-text-stroke:10px var(--ink);paint-order:stroke fill;transform:rotate(-3deg)}
+#menu{top:0;justify-content:flex-end;background:linear-gradient(#1b0a2b00 55%,#1b0a2bd9 75%,#1b0a2b)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}#menu button{font-size:clamp(17px,4.8vw,22px)}
+#snd{position:absolute;right:10px;top:10px;width:auto;font-size:15px;min-height:44px;padding:6px 14px;z-index:9;background:#1b0a2bb0}
+</style>
+<button id="snd" class="w" aria-pressed="true">Sound on</button>
+<div id="menu" class="panel" hidden><h1>Squad<br>Dangal</h1>
+<button id="bSolo">Computer se ladho</button><button id="bNet" class="r">Online 2 player</button><div class="row"><button id="bDuo" class="s">Ek phone, 2 player</button><button id="bCup" class="s">Dangal Cup</button></div></div>
+<style>
+#pick{gap:8px;padding-top:60px}#pick h2{margin:0;font-size:30px;text-align:center;line-height:1}#pick p{margin:0;text-align:center;min-height:22px}
+#grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.fc{position:relative;padding:0;min-height:0;aspect-ratio:.86;border-radius:10px;background:linear-gradient(#7b2fb0,#3c1560);box-shadow:none;overflow:hidden;border:3px solid #ffffff2b}
+.fc img{position:absolute;left:8%;width:84%;height:94%;bottom:0;object-fit:contain;object-position:bottom}.fc.on{border-color:var(--sun);background:linear-gradient(#ffb11f,#e5213f)}
+.fc:active{box-shadow:none}#tag{position:absolute;top:60px;left:0;right:0;max-width:none;text-align:center;font-size:24px;color:var(--sun);text-shadow:0 3px 0 var(--ink)}
+</style>
+<div id="pick" class="panel" hidden><h2 id="pName"></h2><p id="pMove"></p><div id="grid"></div><div class="row"><button id="pBack" class="w">Wapas</button><button id="pGo">Yeh lunga</button></div></div><div id="tag" class="big" hidden></div>
+<style>
+#lobby{top:0;justify-content:center;background:#1b0a2be8;text-align:center;overflow:auto}#lobby h2{font-size:38px;margin:0;color:var(--sun)}#lobby p{margin:0}
+#code{font:400 38px "Lilita One",Impact,sans-serif;text-align:center;letter-spacing:.2em;border-radius:14px;border:4px solid var(--sun);background:#fff;color:var(--ink);height:64px;padding:0 0 0 .2em;-webkit-user-select:text;user-select:text}
+#myCode{font-size:80px;line-height:1;color:#fff;letter-spacing:.08em}#lobby claude-share{display:inline-block;width:auto;--claude-color:#fff;--claude-background:#ffffff26}
+#wa{background:#25d366;color:#06351a;border-radius:14px;font-size:22px;padding:14px;text-decoration:none;box-shadow:0 5px 0 #0f7a39}
+</style>
+<div id="lobby" class="panel" hidden><h2>Online dangal</h2><div id="l1"><p id="netMsg" role="status">Connect ho raha hai…</p></div>
+<div id="l2" hidden style="display:grid;gap:12px"><button id="bHost" class="r">Naya room banao</button><p>ya dost ka code daalo</p><input id="code" inputmode="numeric" maxlength="4" placeholder="0000" aria-label="Room code" autocomplete="off"><button id="bJoin">Room join karo</button></div>
+<div id="l3" hidden><p>Room code</p><div id="myCode" class="big"></div><p id="waitMsg">Dost ka intezaar…</p></div>
+<a id="wa" class="big" hidden target="_blank" rel="noopener">WhatsApp pe bhejo</a><button id="copy" class="w" hidden>Link copy karo</button>
+<button id="lBack" class="w">Wapas</button></div>
+<style>
+#hud{position:absolute;inset:0 0 auto;padding:8px 8px 26px;background:linear-gradient(#1b0a2be0,#1b0a2b00);display:grid;grid-template-columns:1fr 1fr;gap:12px;pointer-events:none}
+.pl b{display:block;font:400 clamp(15px,4.4vw,24px)/1.1 "Lilita One",Impact,sans-serif;white-space:nowrap;text-shadow:0 2px 0 var(--ink),0 0 6px var(--ink)}.pl.b2{text-align:right}
+.bar{height:20px;border:3px solid #fff;border-radius:7px;background:#3a0d25;overflow:hidden;position:relative}.bar i,.bar u{position:absolute;inset:0;transform-origin:0 0;background:linear-gradient(#7dffb0,#16b35c)}.bar u{background:#fff;transition:transform .5s .25s}.b2 .bar i,.b2 .bar u,.b2 .sp i{transform-origin:100% 0}.low .bar i{background:linear-gradient(#ff8a7a,#e5213f)}
+.sp{height:10px;width:75%;margin-top:4px;border:2px solid #ffffffb0;border-radius:5px;background:#2a1240;position:relative;overflow:hidden}.sp i{position:absolute;inset:0;transform-origin:0 0;background:linear-gradient(90deg,#ff7a1e,#ffd22e)}.b2 .sp{margin-left:auto}.full .sp i{animation:bl .35s infinite alternate}@keyframes bl{to{filter:brightness(1.7)}}
+#ann{position:absolute;left:0;right:0;top:24%;text-align:center;font-size:clamp(46px,15vw,110px);line-height:.95;color:#fff;-webkit-text-stroke:10px var(--ink);paint-order:stroke fill;pointer-events:none;padding:0 10px}#ann.go{animation:pp .28s cubic-bezier(.2,1.8,.4,1)}@keyframes pp{from{transform:scale(2.4);opacity:0}}
+#spc{position:absolute;left:0;right:0;bottom:8%;pointer-events:none;background:linear-gradient(90deg,var(--red),#ff7a1e);transform:skewY(-3deg);padding:8px 14px;text-align:center;border-block:4px solid #fff}#spc b{display:block;font:400 clamp(30px,9vw,60px)/1 "Lilita One",Impact,sans-serif;color:#fff;text-shadow:0 4px 0 var(--ink)}
+#say{position:absolute;top:27%;background:#fff;color:var(--ink);border:4px solid var(--ink);border-radius:26px;padding:4px 20px;font-size:clamp(28px,9vw,54px);pointer-events:none;transform:translateX(-50%) rotate(-5deg);animation:pp .25s}
+#ai{position:absolute;left:50%;top:126px;transform:translateX(-50%);width:min(92%,430px);background:#faf4ec;color:#2b2320;border-radius:16px;padding:10px 14px;pointer-events:none;box-shadow:0 8px 24px #0008;font-size:16px}#ai p{margin:0 0 6px;background:#eadfd0;border-radius:12px;padding:6px 12px;margin-left:14%}#ai div{min-height:22px;font-weight:800}
+#pinb{position:absolute;left:10%;right:10%;bottom:10%;text-align:center;pointer-events:none}#pinb b{display:block;font:400 clamp(24px,7.4vw,46px)/1 "Lilita One",Impact,sans-serif;color:var(--sun);text-shadow:0 3px 0 var(--ink);animation:bl .2s infinite alternate}#pinb .bar{margin-top:6px}
+#pause{position:absolute;top:74px;left:8px;font-size:15px;padding:4px 14px;min-height:44px;background:#1b0a2ba0}
+</style>
+<div id="fight" hidden><div id="hud"><div class="pl" id="h0"><b></b><div class="bar"><u></u><i></i></div><div class="sp"><i></i></div></div><div class="pl b2" id="h1"><b></b><div class="bar"><u></u><i></i></div><div class="sp"><i></i></div></div></div>
+<div id="spc" hidden><b></b><span></span></div><div id="say" class="big" hidden></div><div id="ai" hidden><p></p><div></div></div><div id="ann" class="big"></div><div id="pinb" hidden><b></b><div class="bar"><i></i></div></div><button id="pause" class="w">Ruko</button></div>
+<style>#res{gap:10px}#res h2{margin:0;text-align:center;font-size:clamp(34px,10vw,60px);line-height:1;color:var(--sun)}#res p{margin:0;text-align:center}</style>
+<div id="res" class="panel" hidden><h2></h2><p></p><div class="row"><button id="rMenu" class="w">Menu</button><button id="rAgain">Phir se</button></div></div>
+<div id="pz" class="panel" hidden style="top:0;justify-content:center;background:#1b0a2bd9"><h2 style="font-size:44px;margin:0;text-align:center">Thoda saans lo</h2><p style="margin:0">Mukka 3 baar dabao to combo. Pakad ke baad ◀ ya ▶ se dusri taraf patko. Dum khatam hote hi paas jaake Pakad dabao, 1-2-3 pin hoga. Peela bar full ho to Special.</p><button id="zGo">Wapas ladho</button><button id="zMenu" class="w">Menu</button></div>
+</div>
+<style>
+#ctl{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:12px 12px 16px;background:#2a1040;border-top:5px solid var(--sun);touch-action:none}
+.pad{display:grid;gap:9px;touch-action:none}.mv{grid-template:repeat(2,64px)/repeat(3,56px)}.at{grid-template:repeat(2,64px)/repeat(2,72px)}
+.k{display:grid;place-items:center;border-radius:16px;background:#ffffff24;color:#fff;font:400 16px/1 "Lilita One",Impact,sans-serif;border:3px solid #ffffff40;touch-action:none}.k svg{width:28px;height:28px;fill:#fff;pointer-events:none}
+.k.on{filter:brightness(1.5);transform:scale(.93)}.k[data-k=p]{background:#e5213f}.k[data-k=k]{background:#1f7ae0}.k[data-k=g]{background:#0f9d8f}.k[data-k=s]{background:#5a3a14;color:#ffffff90}.k[data-k=s].rdy{background:#ffc61f;color:var(--ink);border-color:#fff;animation:bl .3s infinite alternate}
+.duo{gap:8px!important;padding:10px 6px 14px!important}.two{display:grid;flex:1;max-width:330px;gap:6px;grid-template:repeat(2,58px)/repeat(4,minmax(0,1fr));padding:6px;border-radius:14px;background:#ff3f8640}.two+.two{background:#22b9ff40}.two .k{font-size:clamp(10px,2.9vw,14px);border-width:2px;border-radius:12px}.two .k svg{width:22px}
+@media(orientation:landscape) and (max-height:560px){#app.f #ctl{position:absolute;left:env(safe-area-inset-left);right:env(safe-area-inset-right);bottom:0;background:none;border:0;pointer-events:none}#ctl .k{pointer-events:auto;opacity:.86}#menu{align-items:flex-end;padding-right:24px;background:none}#menu>*{max-width:360px}#menu h1{right:auto;left:20px;top:64px;width:44%;font-size:min(13vw,96px)}#tag{right:auto;left:24px;top:24px}#ctl .k[data-k=l],#ctl .k[data-k=r],#ctl .k[data-k=u],#ctl .k[data-k=dn]{background:#1b0a2bb8}#grid{grid-template-columns:repeat(14,1fr)}#pick{padding-top:20px}#pinb{bottom:38%}#spc{bottom:36%}.two{background:none!important}}
+@media(max-width:350px){.mv{grid-template-columns:repeat(3,48px)}.at{grid-template-columns:repeat(2,62px)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<div id="ctl" hidden></div></div>
+<script src="three.min.js"></script><script src="heads.js"></script><script src="sim.js"></script><script src="view.js"></script><script src="mqtt.min.js"></script><script src="net.js"></script><script src="main.js"></script>
+</body></html>
