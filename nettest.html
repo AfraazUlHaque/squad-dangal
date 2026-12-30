@@ -1,0 +1,9 @@
+<!DOCTYPE html><meta charset="utf-8"><meta name="robots" content="noindex"><title>Net test</title><pre id="o">start</pre>
+<script src="mqtt.min.js"></script><script src="net.js"></script><script>
+const log=t=>document.getElementById('o').textContent+='\n'+t,w=ms=>new Promise(r=>setTimeout(r,ms));
+(async()=>{log('webgl2 '+!!document.createElement('canvas').getContext('webgl2')+' webgl '+!!document.createElement('canvas').getContext('webgl'));
+for(const u of['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt'])await new Promise(r=>{const t=Date.now(),c=mqtt.connect(u,{connectTimeout:8000,reconnectPeriod:0});const e=s=>{log(u+' '+s+' '+(Date.now()-t)+'ms');c.end(true);r()};c.once('connect',()=>e('OK'));c.once('close',()=>e('FAIL'))});
+try{const n='dangal-t'+Math.floor(Math.random()*1e6),h=await SQROOM.join(n);await h.presence({role:'h'});const g=await SQROOM.join(n);await g.presence({role:'g'});
+const see=(r,x)=>r.peers().find(p=>!p.sameTab&&p.presence.role===x);let t=Date.now();while(!(see(h,'g')&&see(g,'h'))&&Date.now()-t<15000)await w(20);log('met '+!!(see(h,'g')&&see(g,'h'))+' '+(Date.now()-t)+'ms');
+const ping=async()=>{const a=[];for(let i=1;i<=15;i++){const s=performance.now(),k=Math.random();h.presence({k});while((see(g,'h')||{presence:{}}).presence.k!==k&&performance.now()-s<3000)await w(4);a.push(performance.now()-s)}a.sort((x,y)=>x-y);return a[7].toFixed(0)+'ms median, '+a[14].toFixed(0)+'ms max'};
+log(h.via()+' '+await ping());await w(4000);log(h.via()+' '+await ping());h.leave();g.leave()}catch(e){log('ERR '+e.message)}log('done')})()</script>
