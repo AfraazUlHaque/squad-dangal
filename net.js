@@ -1,7 +1,7 @@
 // Online rooms without any login. Phones find each other through public MQTT brokers, then
 // talk directly over WebRTC. If a direct link is impossible (some mobile networks), the brokers relay.
 const SQROOM=(()=>{
-const BROKERS=['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt'],BASE='squad-dangal-afz/v1/';
+const BROKERS=['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt','wss://mqtt.eclipseprojects.io:443/mqtt'],BASE='squad-dangal-afz/v1/';
 const ICE=[{urls:'stun:stun.l.google.com:19302'},{urls:'stun:stun.cloudflare.com:3478'}];
 const rid=()=>Array.from(crypto.getRandomValues(new Uint8Array(9)),b=>b.toString(36).padStart(2,'0')).join('');
 async function join(name){
